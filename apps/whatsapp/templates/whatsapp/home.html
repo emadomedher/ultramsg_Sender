@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>UltraMsg Sender · Ops Console</title>
+        <style>
+            :root {
+                color-scheme: light;
+                --bg: #f4f7fb;
+                --card: #fff;
+                --text: #101828;
+                --muted: #475467;
+                --accent: #0f6;
+                --accent-dark: #067647;
+            }
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+                font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+                background: var(--bg);
+                color: var(--text);
+            }
+            header {
+                padding: 70px 20px 40px;
+                text-align: center;
+                background: linear-gradient(145deg, #0b1f3a, #123b5f);
+                color: #fff;
+            }
+            header h1 {
+                margin: 0 auto 16px;
+                max-width: 720px;
+                font-size: clamp(2.2rem, 4vw, 3.1rem);
+            }
+            header p {
+                margin: 0 auto 30px;
+                max-width: 640px;
+                font-size: 1.1rem;
+                line-height: 1.6;
+            }
+            .cta {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                background: #32d154;
+                color: #042312;
+                border: none;
+                border-radius: 999px;
+                padding: 16px 30px;
+                text-decoration: none;
+                font-weight: 600;
+                font-size: 1rem;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+                transition: transform 0.2s ease, box-shadow 0.2s ease;
+            }
+            .cta:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 14px 26px rgba(0, 0, 0, 0.25);
+            }
+            main {
+                padding: 60px 20px 120px;
+                max-width: 1100px;
+                margin: 0 auto;
+            }
+            section {
+                margin-bottom: 60px;
+            }
+            h2 {
+                margin-bottom: 20px;
+                font-size: 1.7rem;
+                text-align: center;
+            }
+            .grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+                gap: 20px;
+            }
+            .card {
+                background: var(--card);
+                border-radius: 18px;
+                padding: 24px;
+                box-shadow: 0 12px 30px rgba(15, 35, 61, 0.08);
+                border: 1px solid rgba(15, 35, 61, 0.05);
+            }
+            .metric {
+                text-align: center;
+            }
+            .metric strong {
+                display: block;
+                font-size: 1.8rem;
+                margin-bottom: 6px;
+                color: #0f6;
+            }
+            footer {
+                text-align: center;
+                color: var(--muted);
+                font-size: 0.95rem;
+            }
+            .pill {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                padding: 6px 14px;
+                margin-bottom: 20px;
+                border-radius: 999px;
+                background: rgba(255, 255, 255, 0.2);
+                font-size: 0.9rem;
+                letter-spacing: 0.04em;
+                text-transform: uppercase;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <div class="pill">WhatsApp Ops Console</div>
+            <h1>Send compliant WhatsApp updates in minutes, not days.</h1>
+            <p>
+                UltraMsg Sender connects your CSV lists to a rate-limited WhatsApp workflow,
+                complete with retries, health checks, and Flower monitoring. Ideal for lifecycle,
+                retention, and on-demand broadcasts.
+            </p>
+            <a class="cta" href="{{ cta_url }}">Launch send workflow →</a>
+        </header>
+        <main>
+            <section>
+                <h2>Why operations teams rely on this tool</h2>
+                <div class="grid">
+                    {% for feature in features %}
+                    <article class="card">
+                        <h3>{{ feature.title }}</h3>
+                        <p>{{ feature.description }}</p>
+                    </article>
+                    {% endfor %}
+                </div>
+            </section>
+            <section>
+                <h2>Built-in guardrails</h2>
+                <div class="grid">
+                    {% for value, label in metrics %}
+                    <article class="card metric">
+                        <strong>{{ value }}</strong>
+                        <span>{{ label }}</span>
+                    </article>
+                    {% endfor %}
+                </div>
+            </section>
+            <footer>
+                Flower dashboard available at <strong>http://localhost:5555</strong> · API backed by UltraMsg
+            </footer>
+        </main>
+    </body>
+</html>

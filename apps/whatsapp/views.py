@@ -4,11 +4,40 @@ from django.shortcuts import render, redirect
 from django.views import View
 from django.contrib import messages
 from django.conf import settings
+from django.urls import reverse
 
 from .tasks import send_bulk
 
 UPLOAD_DIR = settings.MEDIA_ROOT
 Path(UPLOAD_DIR).mkdir(parents=True, exist_ok=True)
+
+class HomePageView(View):
+    template_name = "whatsapp/home.html"
+
+    def get(self, request):
+        context = {
+            "cta_url": reverse("whatsapp:upload"),
+            "features": [
+                {
+                    "title": "Human-paced delivery",
+                    "description": "Each message is spaced out and rate-limited so your UltraMsg account stays compliant.",
+                },
+                {
+                    "title": "CSV-based targeting",
+                    "description": "Drop in a spreadsheet with phone numbers and optional names—we handle parsing and queuing.",
+                },
+                {
+                    "title": "Operational visibility",
+                    "description": "Failures are logged to CSV and viewable in Flower so you always know what needs attention.",
+                },
+            ],
+            "metrics": [
+                ("60 msg/min", "default throttle"),
+                ("5 min", "health heartbeat"),
+                ("2-6 s", "random delay per send"),
+            ],
+        }
+        return render(request, self.template_name, context)
 
 class UploadAndSendView(View):
     template_name = "whatsapp/upload.html"
