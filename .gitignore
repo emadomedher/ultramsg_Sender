@@ -1,0 +1,42 @@
+# Bytecode / cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtualenvs
+.venv/
+.env
+.env/
+env/
+venv/
+
+# Django / database
+db.sqlite3
+*.sqlite3
+media/
+uploads/
+runtime/
+
+# Celery / Flower state
+celerybeat-schedule
+celerybeat-schedule.*
+flower
+flower.*
+
+
+# Logs
+*.log
+
+# IDE / tooling
+.DS_Store
+.ropeproject/
+.pytest_cache/
+.coverage
+
+# Docker artifacts
+*.pid
+.idea/
+.vscode/
+
+# Any BAK
+*.bak

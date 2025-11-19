@@ -1,0 +1,105 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <title>WhatsApp Sender</title>
+        <style>
+            body {
+                font-family:
+                    system-ui,
+                    -apple-system,
+                    Segoe UI,
+                    Roboto,
+                    Arial;
+                max-width: 820px;
+                margin: 40px auto;
+                padding: 0 16px;
+            }
+            textarea,
+            input[type="file"] {
+                width: 100%;
+            }
+            .card {
+                border: 1px solid #ddd;
+                padding: 16px;
+                border-radius: 8px;
+                background: #fff;
+            }
+            .flash {
+                margin: 12px 0;
+                padding: 10px;
+                border-radius: 6px;
+            }
+            .error {
+                background: #fdecea;
+                border: 1px solid #f5c2c0;
+            }
+            .success {
+                background: #e7f7ee;
+                border: 1px solid #a7dfc5;
+            }
+            button {
+                padding: 10px 16px;
+                border-radius: 8px;
+                border: 1px solid #333;
+                background: #111;
+                color: #fff;
+                cursor: pointer;
+            }
+            label {
+                font-weight: 600;
+                display: block;
+                margin-top: 12px;
+            }
+            code {
+                background: #f6f8fa;
+                padding: 2px 4px;
+                border-radius: 4px;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>WhatsApp Bulk Sender</h1>
+
+        {% if messages %} {% for m in messages %}
+        <div class="flash {% if m.tags %}{{ m.tags }}{% endif %}">{{ m }}</div>
+        {% endfor %} {% endif %}
+
+        <div class="card">
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <label
+                    >CSV file (must have <code>phoneNumber_fixed</code>,
+                    optional <code>displayName</code>):</label
+                >
+                <input type="file" name="csv" accept=".csv" required />
+
+                <label>Message template (use <code>{name}</code>):</label>
+                <textarea
+                    name="template"
+                    rows="5"
+                    placeholder="Hi {name}, quick update from our team. Reply STOP to opt out."
+                    style="
+                        direction: rtl;
+                        text-align: right;
+                        font-family:
+                            &quot;Tahoma&quot;, &quot;Arial&quot;, sans-serif;
+                    "
+                    required
+                ></textarea>
+
+                <p style="margin-top: 6px; color: #555">
+                    <strong>Note:</strong> If <code>{name}</code> is missing in
+                    a row, it defaults to <strong>{{ default_name }}</strong>.
+                </p>
+
+                <button type="submit">Enqueue</button>
+            </form>
+        </div>
+
+        <p style="margin-top: 14px">
+            Monitor progress in <strong>Flower</strong> at
+            <code>http://localhost:5555</code>.
+        </p>
+    </body>
+</html>
